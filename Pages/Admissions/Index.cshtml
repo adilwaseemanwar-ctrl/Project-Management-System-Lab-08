@@ -1,0 +1,44 @@
+@page
+@model Hospital_Management_System.Pages.Admissions.IndexModel
+<h1>Daily Patient Admissions</h1>
+<form method="get" class="dateform">
+    <label>Date</label>
+    <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+    <button class="btn secondary">View</button>
+</form>
+@if (Model.Patients.Count == 0)
+{
+    <p>No patients found. Register patients first.</p>
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="Date" />
+        <table>
+            <thead><tr><th>Patient</th><th>Disease</th><th>Assigned Doctor</th><th>Admission Status</th></tr></thead>
+            <tbody>
+            @foreach (var p in Model.Patients)
+            {
+                <tr>
+                    <td>@p.Name</td><td>@p.Disease</td><td>@p.Doctor</td>
+                    <td><select name="Statuses[@p.Id]">
+                        <option value="Admitted" selected="@(Model.Statuses.GetValueOrDefault(p.Id) == "Admitted")">Admitted</option>
+                        <option value="Discharged" selected="@(Model.Statuses.GetValueOrDefault(p.Id) == "Discharged")">Discharged</option>
+                    </select></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <button class="btn" type="submit">Save Admission Status</button>
+    </form>
+}
+<h2>Saved records for @Model.Date.ToString("dd MMM yyyy")</h2>
+<table>
+<thead><tr><th>Patient</th><th>Disease</th><th>Doctor</th><th>Status</th></tr></thead>
+<tbody>
+@foreach (var a in Model.Records)
+{
+<tr><td>@a.PatientName</td><td>@a.Disease</td><td>@a.Doctor</td><td class="@(a.Status == "Admitted" ? "green" : "red")">@a.Status</td></tr>
+}
+</tbody>
+</table>

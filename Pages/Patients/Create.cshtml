@@ -1,0 +1,14 @@
+@page
+@model Hospital_Management_System.Pages.Patients.CreateModel
+<h1>Register New Patient</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <label>Patient Name</label><input asp-for="Patient.Name" /><span asp-validation-for="Patient.Name" class="error"></span>
+    <label>Gender</label><select asp-for="Patient.Gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+    <label>Age</label><input asp-for="Patient.Age" type="number" /><span asp-validation-for="Patient.Age" class="error"></span>
+    <label>Phone</label><input asp-for="Patient.Phone" />
+    <label>Disease / Medical Problem</label><input asp-for="Patient.Disease" />
+    <label>Assigned Doctor</label><input asp-for="Patient.Doctor" />
+    <button class="btn" type="submit">Save Patient</button>
+    <a asp-page="Index">Cancel</a>
+</form>

@@ -1,0 +1,14 @@
+@page
+@model IndexModel
+<h1>Hospital Dashboard</h1>
+<p class="muted">Manage patient information and daily admissions.</p>
+<div class="cards">
+    <div class="card"><h3>Total Patients</h3><p class="number">@Model.Patients</p></div>
+    <div class="card"><h3>Admitted Today</h3><p class="number green">@Model.Admitted</p></div>
+    <div class="card"><h3>Discharged Today</h3><p class="number red">@Model.Discharged</p></div>
+</div>
+<div class="actions">
+    <a class="btn" asp-page="/Patients/Create">Register Patient</a>
+    <a class="btn secondary" asp-page="/Admissions/Index">Manage Admissions</a>
+    <a class="btn secondary" asp-page="/Patients/Index">Patient List</a>
+</div>

@@ -1,0 +1,13 @@
+@page
+@model Hospital_Management_System.Pages.Patients.IndexModel
+<h1>Patient Records</h1>
+<a class="btn" asp-page="Create">+ Register Patient</a>
+<table>
+<thead><tr><th>Name</th><th>Gender</th><th>Age</th><th>Phone</th><th>Disease</th><th>Doctor</th></tr></thead>
+<tbody>
+@foreach (var p in Model.Patients)
+{
+<tr><td>@p.Name</td><td>@p.Gender</td><td>@p.Age</td><td>@p.Phone</td><td>@p.Disease</td><td>@p.Doctor</td></tr>
+}
+</tbody>
+</table>
